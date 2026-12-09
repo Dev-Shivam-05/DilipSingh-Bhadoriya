@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-export function SevaRequestForm({ docTypes }: { docTypes: string[] }) {
+/** docTypes: value is the guide slug the API stores; label is the guide title in the reader's language. */
+export function SevaRequestForm({ docTypes }: { docTypes: { value: string; label: string }[] }) {
   const t = useTranslations();
   const [state, setState] = useState<"idle" | "busy" | "error">("idle");
   const [token, setToken] = useState<string | null>(null);
@@ -33,7 +34,7 @@ export function SevaRequestForm({ docTypes }: { docTypes: string[] }) {
 
   if (token) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center" data-track-section="seva-token">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center" data-track-section="seva-token" aria-live="polite">
         <p className="text-sm font-medium text-emerald-800">{t("documents.yourToken")}</p>
         <p className="mt-2 font-mono text-3xl font-bold tracking-wider text-emerald-700">{token}</p>
         <p className="mt-3 text-sm text-emerald-800/80">{t("documents.keepToken")}</p>
@@ -41,41 +42,44 @@ export function SevaRequestForm({ docTypes }: { docTypes: string[] }) {
     );
   }
 
-  const inputCls = "w-full rounded-xl border border-ink-800/20 bg-white px-4 py-2.5 outline-none focus:border-gold-500";
+  // text-base (16px) stops iOS Safari zooming into the field on focus
+  const inputCls =
+    "min-h-11 w-full rounded-xl border border-ink-800/20 bg-white px-4 py-2.5 text-base outline-none transition focus:border-gold-500 focus:shadow-seal";
+  const labelCls = "mb-1.5 block text-sm font-semibold text-ink-800";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-ink-800">{t("common.name")}</span>
-          <input required name="name" maxLength={80} className={inputCls} />
+          <span className={labelCls}>{t("common.name")}</span>
+          <input required name="name" maxLength={80} autoComplete="name" className={inputCls} />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-ink-800">{t("common.phone")}</span>
-          <input required name="phone" inputMode="tel" pattern="[0-9+ ]{10,15}" className={inputCls} />
+          <span className={labelCls}>{t("common.phone")}</span>
+          <input required name="phone" type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9+ ]{10,15}" className={inputCls} />
         </label>
       </div>
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-ink-800">{t("documents.docType")}</span>
+        <span className={labelCls}>{t("documents.docType")}</span>
         <select name="docType" required className={inputCls}>
           {docTypes.map((d) => (
-            <option key={d} value={d}>{d.replace(/-/g, " ")}</option>
+            <option key={d.value} value={d.value}>{d.label}</option>
           ))}
         </select>
       </label>
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-ink-800">{t("documents.details")}</span>
+        <span className={labelCls}>{t("documents.details")}</span>
         <textarea name="details" rows={3} maxLength={800} className={inputCls} />
       </label>
       <button
         type="submit"
         disabled={state === "busy"}
         data-track-cta="seva-request-submit"
-        className="w-full rounded-full bg-saffron-500 px-6 py-3 font-semibold text-white hover:bg-saffron-600 disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-saffron-500 px-6 py-3 font-semibold text-white shadow-lg shadow-saffron-500/25 transition duration-150 hover:-translate-y-px hover:bg-saffron-600 active:translate-y-px disabled:opacity-60 motion-reduce:transform-none sm:w-auto"
       >
         {state === "busy" ? t("common.submitting") : t("common.submit")}
       </button>
-      {state === "error" && <p className="text-sm text-red-600">{t("common.error")}</p>}
+      {state === "error" && <p className="text-sm text-red-600" role="alert">{t("common.error")}</p>}
     </form>
   );
 }

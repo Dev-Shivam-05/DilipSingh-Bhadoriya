@@ -5,7 +5,7 @@ import { guides, getGuide } from "@/content/guides";
 import { site, wa } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
 import { db } from "@/lib/db";
-import { Container, Card, AnchorButton, WhatsAppIcon } from "@/components/ui";
+import { Container, Section, SectionHeading, AnchorButton, WhatsAppIcon } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { Seal } from "@/components/brand/Seal";
 import { ReadingProgress } from "@/components/documents/ReadingProgress";
@@ -30,6 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+/**
+ * A guide is a reading page: compact text hero, one readable column (≤70ch), checklist and the
+ * free-help box beside it on desktop. On phones the checklist comes first, then the steps, then help.
+ */
 export default async function GuidePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -37,6 +41,7 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
   if (!guide) notFound();
   const t = await getTranslations("documents");
   const tn = await getTranslations("nav");
+  const tc = await getTranslations("common");
   const th = await getTranslations("home");
   const loc = locale as Locale;
 
@@ -76,133 +81,200 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
       }
     : null;
 
+  const crumbCls = "link-draw inline-flex min-h-11 items-center hover:text-gold-600";
+
   return (
-    <article className="py-12">
+    <article>
       <ReadingProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
       {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
 
-      <Container className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-        <div>
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-ink-700/60">
-            <Link href="/" className="hover:text-gold-600">{tn("home")}</Link>
+      {/* ── COMPACT TEXT HERO ──────────────────────────────────────────────────── */}
+      <header data-track-section="guide-hero" className="bg-paper-dark pb-10 pt-4 sm:pb-14 sm:pt-6">
+        <Container>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm text-ink-700/70">
+            <Link href="/" className={crumbCls}>{tn("home")}</Link>
             <span aria-hidden>›</span>
-            <Link href="/documents" className="hover:text-gold-600">{tn("documents")}</Link>
-            <span aria-hidden>›</span>
-            <span className="text-ink-800">{guide.title[loc].split("—")[0].split("(")[0].trim().slice(0, 40)}</span>
+            <Link href="/documents" className={crumbCls}>{tn("documents")}</Link>
           </nav>
-          <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-saffron-100 text-saffron-600">
-            <Icon name={guide.icon} className="h-9 w-9" />
-          </span>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-ink-800 sm:text-4xl">
-            {guide.title[loc]}
-          </h1>
-          {readCount >= 25 && (
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-ink-50 px-3 py-1 text-xs font-semibold text-ink-700">
-              <Icon name="users" className="h-3.5 w-3.5 text-gold-600" />
-              {readCount.toLocaleString("en-IN")}+
+          <div className="mt-4 max-w-[70ch]">
+            <span className="enter inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-saffron-100 text-saffron-600">
+              <Icon name={guide.icon} className="h-8 w-8" />
+            </span>
+            <h1
+              className="enter mt-4 font-display text-3xl font-bold leading-tight text-ink-900 sm:text-4xl lg:text-5xl"
+              style={{ ["--d" as string]: "80ms" }}
+            >
+              {guide.title[loc]}
+            </h1>
+            <p className="enter mt-5 text-lg leading-relaxed text-ink-800" style={{ ["--d" as string]: "160ms" }}>
+              {guide.intro[loc]}
             </p>
-          )}
-          <div className="ledger-rule my-6 w-40" />
-          <p className="text-lg leading-relaxed text-ink-800">{guide.intro[loc]}</p>
+            <dl className="enter mt-6 flex flex-wrap gap-3 text-sm" style={{ ["--d" as string]: "240ms" }}>
+              <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2">
+                <Icon name="banknote" className="h-4 w-4 shrink-0 text-gold-600" />
+                <dt className="sr-only">{t("fees")}</dt>
+                <dd className="font-medium text-ink-800">{guide.fees[loc]}</dd>
+              </div>
+              <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2">
+                <Icon name="clock" className="h-4 w-4 shrink-0 text-gold-600" />
+                <dt className="sr-only">{t("time")}</dt>
+                <dd className="font-medium text-ink-800">{guide.time[loc]}</dd>
+              </div>
+              {readCount >= 25 && (
+                <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2">
+                  <Icon name="users" className="h-4 w-4 shrink-0 text-gold-600" />
+                  <dt className="sr-only">{t("readersLabel")}</dt>
+                  <dd className="font-medium text-ink-800">{t("readers", { count: readCount.toLocaleString("en-IN") })}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </Container>
+      </header>
 
-          <h2 className="mt-10 flex items-center gap-3 font-display text-2xl font-bold text-ink-800">
-            <Icon name="listChecks" className="h-6 w-6 text-gold-600" /> {t("steps")}
-          </h2>
-          <ol className="mt-5 space-y-4">
-            {guide.steps[loc].map((step, i) => (
-              <li key={i} className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-sm font-bold text-gold-300">
-                  {i + 1}
-                </span>
-                <p className="pt-1 leading-relaxed text-ink-800">{step}</p>
-              </li>
-            ))}
-          </ol>
-
-          {guide.faqs.length > 0 && (
-            <>
-              <h2 className="mt-10 flex items-center gap-3 font-display text-2xl font-bold text-ink-800">
-                <Icon name="helpCircle" className="h-6 w-6 text-gold-600" /> {t("faqs")}
+      {/* ── BODY ───────────────────────────────────────────────────────────────── */}
+      <Section tone="paper" className="!pt-10 sm:!pt-14">
+        {/* Three grid children so phones read checklist → steps → help, while desktop keeps the
+            checklist and a sticky help box in the right column next to the reading column. */}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+          <div data-track-section="guide-checklist" className="lg:col-start-2 lg:row-start-1">
+            <div className="rounded-2xl border border-ink-800/10 bg-white p-6">
+              <h2 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink-800">
+                <Icon name="clipboardCheck" className="h-5 w-5 text-gold-600" /> {t("checklist")}
               </h2>
-              <div className="mt-4 space-y-4">
-                {guide.faqs.map((f, i) => (
-                  <details key={i} className="rounded-2xl border border-ink-800/10 bg-white p-5 shadow-sm">
-                    <summary className="cursor-pointer font-semibold text-ink-800">{f.q[loc]}</summary>
-                    <p className="mt-3 leading-relaxed text-ink-700/85">{f.a[loc]}</p>
-                  </details>
+              <ul className="mt-4 space-y-2.5">
+                {guide.documents[loc].map((d, i) => (
+                  <li key={i} className="flex items-start gap-2.5 leading-relaxed text-ink-800">
+                    <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-gold-600" /> {d}
+                  </li>
                 ))}
-              </div>
-            </>
-          )}
-
-          <ShareGuide title={guide.title[loc]} url={guideUrl} shareLabel="WhatsApp" />
-
-          {related.length > 0 && (
-            <div className="mt-12 border-t border-gold-500/30 pt-8">
-              <h2 className="font-display text-xl font-bold text-ink-800">{th("guides")}</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                {related.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/documents/${r.slug}`}
-                    data-track-cta={`related-${r.slug}`}
-                    className="rounded-2xl border border-ink-800/10 bg-white p-4 text-sm shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold-400"
-                  >
-                    <Icon name={r.icon} className="h-6 w-6 text-saffron-500" />
-                    <p className="mt-2 font-semibold leading-snug text-ink-800">{r.title[loc]}</p>
-                  </Link>
-                ))}
-              </div>
+              </ul>
+              <dl className="mt-5 space-y-3 border-t border-ink-800/10 pt-4 text-sm">
+                <div>
+                  <dt className="text-ink-700/70">{t("fees")}</dt>
+                  <dd className="mt-0.5 font-medium text-ink-800">{guide.fees[loc]}</dd>
+                </div>
+                <div>
+                  <dt className="text-ink-700/70">{t("time")}</dt>
+                  <dd className="mt-0.5 font-medium text-ink-800">{guide.time[loc]}</dd>
+                </div>
+                <div>
+                  <dt className="text-ink-700/70">{t("office")}</dt>
+                  <dd className="mt-0.5 font-medium leading-relaxed text-ink-800">{guide.office[loc]}</dd>
+                </div>
+              </dl>
             </div>
-          )}
-        </div>
+          </div>
 
-        <aside className="space-y-5">
-          <Card data-track-section="guide-checklist">
-            <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink-800">
-              <Icon name="clipboardCheck" className="h-5 w-5 text-gold-600" /> {t("checklist")}
+          <div className="max-w-[70ch] lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-ink-800 sm:text-3xl">
+              <Icon name="listChecks" className="h-6 w-6 text-gold-600" /> {t("steps")}
             </h2>
-            <ul className="mt-3 space-y-2">
-              {guide.documents[loc].map((d, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-ink-800">
-                  <span className="mt-0.5 text-gold-600">▢</span> {d}
+            <ol className="mt-6 space-y-5">
+              {guide.steps[loc].map((step, i) => (
+                <li key={i} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-800 font-display text-sm font-bold text-gold-300">
+                    {i + 1}
+                  </span>
+                  <p className="pt-1.5 text-lg leading-relaxed text-ink-800">{step}</p>
                 </li>
               ))}
-            </ul>
-            <dl className="mt-5 space-y-2 border-t border-ink-800/10 pt-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-700/70">{t("fees")}</dt>
-                <dd className="text-right font-medium text-ink-800">{guide.fees[loc]}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-700/70">{t("time")}</dt>
-                <dd className="text-right font-medium text-ink-800">{guide.time[loc]}</dd>
-              </div>
-              <div>
-                <dt className="text-ink-700/70">{t("office")}</dt>
-                <dd className="mt-1 font-medium leading-relaxed text-ink-800">{guide.office[loc]}</dd>
-              </div>
-            </dl>
-          </Card>
+            </ol>
 
-          <div className="rounded-2xl bg-ink-900 p-6 text-paper" data-track-section="guide-help">
-            <Seal size={40} tone="gold" />
-            <h2 className="mt-3 font-display text-lg font-bold">{t("helpTitle")}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-100/85">{t("helpText")}</p>
-            <AnchorButton
-              href={wa(`${t("waHelp")}${guide.title.en} — ${site.url}/documents/${guide.slug}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 w-full"
-              data-track-cta={`wa-guide-${guide.slug}`}
-            >
-              <WhatsAppIcon /> WhatsApp
-            </AnchorButton>
+            {guide.faqs.length > 0 && (
+              <>
+                <h2 className="mt-14 flex items-center gap-3 font-display text-2xl font-bold text-ink-800 sm:text-3xl">
+                  <Icon name="helpCircle" className="h-6 w-6 text-gold-600" /> {t("faqs")}
+                </h2>
+                <div className="mt-6 space-y-3">
+                  {guide.faqs.map((f, i) => (
+                    <details key={i} className="group rounded-2xl border border-ink-800/10 bg-white">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink-800 [&::-webkit-details-marker]:hidden">
+                        {f.q[loc]}
+                        <Icon name="plus" className="h-5 w-5 shrink-0 text-gold-600 transition-transform duration-200 group-open:rotate-45" />
+                      </summary>
+                      <p className="px-5 pb-5 leading-relaxed text-ink-700">{f.a[loc]}</p>
+                    </details>
+                  ))}
+                </div>
+              </>
+            )}
+
+            <div className="mt-14 border-t border-ink-800/10 pt-8" data-track-section="guide-share">
+              <h2 className="mb-4 font-display text-xl font-bold text-ink-800">{t("shareTitle")}</h2>
+              <ShareGuide
+                title={guide.title[loc]}
+                url={guideUrl}
+                shareLabel={t("shareWhatsapp")}
+                copyLabel={t("copyLink")}
+                copiedLabel={t("copied")}
+              />
+            </div>
           </div>
-        </aside>
-      </Container>
+
+          <aside
+            data-track-section="guide-help"
+            className="rounded-2xl bg-ink-900 p-6 text-paper lg:sticky lg:top-24 lg:col-start-2 lg:row-start-2 lg:self-start"
+          >
+            <Seal size={40} tone="gold" />
+            <h2 className="mt-3 font-display text-xl font-bold">{t("helpTitle")}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-100/85">{t("helpText")}</p>
+            <div className="mt-5 flex flex-col gap-3">
+              <AnchorButton
+                href={wa(`${t("waHelp")}${guide.title.en} — ${site.url}/documents/${guide.slug}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full"
+                data-track-cta={`wa-guide-${guide.slug}`}
+              >
+                <WhatsAppIcon /> {th("ctaWhatsapp")}
+              </AnchorButton>
+              <AnchorButton href={`tel:+${site.phone}`} variant="light" className="w-full" data-track-cta={`call-guide-${guide.slug}`}>
+                <Icon name="phone" className="h-4 w-4" /> {tc("call")}
+              </AnchorButton>
+              <Link
+                href="/documents#request"
+                data-track-cta={`request-guide-${guide.slug}`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-gold-300"
+              >
+                <span className="link-draw">{t("newRequest")}</span> →
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </Section>
+
+      {/* ── RELATED GUIDES ─────────────────────────────────────────────────────── */}
+      {related.length > 0 && (
+        <Section tone="white" track="related-guides">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading title={t("relatedTitle")} />
+            <Link href="/documents" className="link-draw mb-8 inline-flex min-h-11 items-center text-sm font-semibold text-gold-600">
+              {th("viewAll")} →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/documents/${r.slug}`}
+                data-track-cta={`related-${r.slug}`}
+                className="lift flex h-full flex-col rounded-2xl border border-ink-800/10 bg-paper p-6"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-saffron-100 text-saffron-600">
+                  <Icon name={r.icon} className="h-6 w-6" />
+                </span>
+                <span className="mt-4 flex-1 font-semibold leading-snug text-ink-800">{r.title[loc]}</span>
+                <span className="mt-4 text-sm font-semibold text-gold-600">
+                  <span className="link-draw">{tc("readGuide")}</span> →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Section>
+      )}
     </article>
   );
 }
