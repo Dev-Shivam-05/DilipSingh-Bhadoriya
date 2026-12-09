@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { db } from "@/lib/db";
-import { Container, SectionHeading, Card } from "@/components/ui";
+import { Container, SectionHeading, Card, AnchorButton, WhatsAppIcon } from "@/components/ui";
+import { wa } from "@/lib/site";
 import { ListingCard } from "@/components/property/ListingCard";
-import { SplitReveal } from "@/components/motion/SplitReveal";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PropertyCalculators } from "@/components/property/PropertyCalculators";
 
@@ -61,16 +61,26 @@ export default async function PropertyPage({
 
   return (
     <>
-      <section className="bg-ink-900 py-14 text-paper">
-        <Container>
-          <h1 className="font-display text-4xl font-bold sm:text-5xl">
-            <SplitReveal text={t("property.title")} mode="words" trigger="load" delay={0.1} />
+      {/* Compact text hero: on this page the listings themselves are the pictures. */}
+      <section data-track-section="hero" className="bg-ink-950 text-paper">
+        <Container className="py-10 sm:py-14">
+          <p className="enter text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">{t("home.heroEyebrow")}</p>
+          <h1 className="enter mt-3 font-display text-4xl font-bold leading-tight sm:text-6xl" style={{ ["--d" as string]: "80ms" }}>
+            {t("property.title")}
           </h1>
-          <p className="mt-3 text-lg text-ink-100">{t("property.sub")}</p>
+          <p className="enter mt-4 max-w-2xl text-lg text-ink-100" style={{ ["--d" as string]: "160ms" }}>{t("property.sub")}</p>
+          <div className="enter mt-7 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "240ms" }}>
+            <AnchorButton href={wa(t("hero.waMessage"))} target="_blank" rel="noopener noreferrer" data-track-cta="property-hero-whatsapp">
+              <WhatsAppIcon /> {t("home.ctaWhatsapp")}
+            </AnchorButton>
+            <AnchorButton href="#requirement" variant="light" data-track-cta="property-hero-requirement">
+              {t("property.requirementTitle")}
+            </AnchorButton>
+          </div>
         </Container>
       </section>
 
-      <section data-track-section="listings-grid" className="py-12">
+      <section data-track-section="listings-grid" className="bg-paper py-12 sm:py-16">
         <Container>
           <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {TYPES.map((tp) => (
@@ -113,14 +123,14 @@ export default async function PropertyPage({
         </Container>
       </section>
 
-      <section data-track-section="calculators" className="bg-white py-14">
+      <section data-track-section="calculators" className="bg-white py-16 sm:py-24">
         <Container>
           <SectionHeading title={t("property.calcTitle")} />
           <PropertyCalculators />
         </Container>
       </section>
 
-      <section id="requirement" data-track-section="requirement" className="scroll-mt-20 bg-paper-dark py-14">
+      <section id="requirement" data-track-section="requirement" className="scroll-mt-20 bg-paper-dark py-16 sm:py-24">
         <Container>
           <div className="mx-auto max-w-2xl">
             <SectionHeading title={t("property.requirementTitle")} sub={t("property.requirementSub")} />

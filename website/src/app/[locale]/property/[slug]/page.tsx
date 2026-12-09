@@ -9,6 +9,7 @@ import { ListingGallery } from "@/components/property/ListingGallery";
 import { Container, Badge, AnchorButton, Card, WhatsAppIcon } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -59,11 +60,14 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
   };
 
   return (
-    <section className="py-12">
+    <section className="bg-paper py-8 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
         <div>
+          <Link href="/property" className="link-draw mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold-600">
+            ← {t("property.title")}
+          </Link>
           <div className="flex flex-wrap items-center gap-3">
             <Badge color={listing.status === "available" ? "green" : listing.status === "token" ? "gold" : "red"}>
               {listing.status === "available" ? t("common.available") : listing.status === "token" ? t("common.token") : t("common.sold")}
@@ -115,7 +119,7 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
           <p className="mt-6 leading-relaxed text-ink-800">{description}</p>
         </div>
 
-        <aside className="space-y-5">
+        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <Card data-track-section="listing-cta">
             <p className="font-display text-lg font-bold text-ink-800">{site.name}</p>
             <p className="mt-1 text-sm text-ink-700/70">{t("property.sub")}</p>

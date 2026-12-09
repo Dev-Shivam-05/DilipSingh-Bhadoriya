@@ -1,0 +1,62 @@
+{
+  "en": {
+    "lic": {
+      "waMessage": "Namaste Dilipsingh bhai, I would like to talk about an LIC policy.",
+      "ctaQuiz": "Find my plan",
+      "quizShow": "Show my plan",
+      "calcsTitle": "Work out premium, maturity and cover",
+      "whyProtect": "Maximum cover at minimum premium — pure family protection.",
+      "whySave": "Savings + life cover together, with bonus additions.",
+      "whyChild": "Payouts timed to education and marriage milestones.",
+      "whyPension": "Lifelong income after retirement, guaranteed additions."
+    },
+    "contact": {
+      "mapTitle": "Office location map"
+    },
+    "card": {
+      "copied": "Link copied!",
+      "qrAlt": "QR code — scan to open this card",
+      "qrNote": "Scan to save this contact. Ready to print on visiting cards."
+    }
+  },
+  "gu": {
+    "lic": {
+      "waMessage": "નમસ્તે દિલીપસિંહ ભાઈ, મારે LIC પોલિસી વિશે વાત કરવી છે.",
+      "ctaQuiz": "મારો પ્લાન શોધો",
+      "quizShow": "મારો પ્લાન બતાવો",
+      "calcsTitle": "પ્રીમિયમ, મેચ્યોરિટી અને કવરની ગણતરી કરો",
+      "whyProtect": "ઓછામાં ઓછા પ્રીમિયમમાં વધુમાં વધુ કવર — ફક્ત પરિવારનું રક્ષણ.",
+      "whySave": "બચત અને જીવન કવર સાથે, બોનસ ઉમેરા સાથે.",
+      "whyChild": "શિક્ષણ અને લગ્નના પડાવો સમયે ચુકવણી.",
+      "whyPension": "નિવૃત્તિ પછી આજીવન આવક, ગેરંટીડ ઉમેરા સાથે."
+    },
+    "contact": {
+      "mapTitle": "ઓફિસનું સ્થાન દર્શાવતો નકશો"
+    },
+    "card": {
+      "copied": "લિંક કૉપી થઈ ગઈ!",
+      "qrAlt": "QR કોડ — આ કાર્ડ ખોલવા સ્કેન કરો",
+      "qrNote": "આ કોન્ટેક્ટ સેવ કરવા સ્કેન કરો. વિઝિટિંગ કાર્ડ પર છાપવા તૈયાર."
+    }
+  },
+  "hi": {
+    "lic": {
+      "waMessage": "नमस्ते दिलीपसिंह भाई, मुझे LIC पॉलिसी के बारे में बात करनी है।",
+      "ctaQuiz": "मेरा प्लान खोजें",
+      "quizShow": "मेरा प्लान दिखाएँ",
+      "calcsTitle": "प्रीमियम, मैच्योरिटी और कवर की गणना करें",
+      "whyProtect": "कम से कम प्रीमियम में ज़्यादा से ज़्यादा कवर — सिर्फ़ परिवार की सुरक्षा।",
+      "whySave": "बचत और जीवन कवर साथ में, बोनस जुड़ने के साथ।",
+      "whyChild": "पढ़ाई और शादी के अहम पड़ावों पर भुगतान।",
+      "whyPension": "रिटायरमेंट के बाद जीवनभर आय, गारंटीड जुड़ाव के साथ।"
+    },
+    "contact": {
+      "mapTitle": "ऑफिस की लोकेशन का नक्शा"
+    },
+    "card": {
+      "copied": "लिंक कॉपी हो गया!",
+      "qrAlt": "QR कोड — यह कार्ड खोलने के लिए स्कैन करें",
+      "qrNote": "यह कॉन्टैक्ट सेव करने के लिए स्कैन करें। विज़िटिंग कार्ड पर छापने के लिए तैयार।"
+    }
+  }
+}
