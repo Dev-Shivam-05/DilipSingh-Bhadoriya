@@ -1,0 +1,51 @@
+// The owner's real listings (supplied 2026-12-09, locations confirmed by the owner).
+// Shared by prisma/seed.mjs and scripts/apply-real-listings.mjs so both stay in sync.
+// Order matters: the home page shows the 3 newest featured listings, so the land goes last.
+export const realListings = [
+  {
+    slug: "shop-and-house-opp-radheshyam-bungalows",
+    title: "Shop with house above, opp. Radheshyam Bungalows",
+    titleGu: "નીચે દુકાન, ઉપર મકાન — રાધેશ્યામ બંગલોઝ સામે",
+    type: "commercial",
+    price: 4300000,
+    locality: "Opp. Radheshyam Bungalows",
+    description: "Ground-floor shop with a house above it, opposite Radheshyam Bungalows, Navsari. Price ₹43 lakh. Call or WhatsApp for size details and a site visit.",
+    descriptionGu: "રાધેશ્યામ બંગલોઝ સામે, નીચે દુકાન અને ઉપર મકાન. કિંમત ₹૪૩ લાખ. માપ અને સાઇટ વિઝિટ માટે ફોન કે WhatsApp કરો.",
+    images: [],
+  },
+  {
+    slug: "2bhk-flat-sentosa-residency-eru",
+    title: "2BHK flat, Sentosa Residency",
+    titleGu: "૨BHK ફ્લેટ, સેન્ટોસા રેસિડેન્સી",
+    type: "flat",
+    price: 1800000,
+    bedrooms: 2,
+    locality: "Eru, Vijalpore",
+    description: "2BHK flat in Sentosa Residency, Eru, Vijalpore. Price ₹18 lakh. Call or WhatsApp for floor, carpet area and a site visit.",
+    descriptionGu: "સેન્ટોસા રેસિડેન્સી, એરુ, વિજલપોરમાં ૨BHK ફ્લેટ. કિંમત ₹૧૮ લાખ. માળ, કાર્પેટ એરિયા અને સાઇટ વિઝિટ માટે ફોન કે WhatsApp કરો.",
+    images: ["/images/listings/eru-circle-navsari.webp"],
+  },
+  {
+    slug: "3bhk-flat-kk-plaza-lunsikui",
+    title: "3BHK flat, KK Plaza",
+    titleGu: "૩BHK ફ્લેટ, કે.કે. પ્લાઝા",
+    type: "flat",
+    price: 3500000,
+    bedrooms: 3,
+    locality: "Lunsikui",
+    description: "3BHK flat in KK Plaza, Lunsikui, Navsari. Price ₹35 lakh. Call or WhatsApp for floor, carpet area and a site visit.",
+    descriptionGu: "કે.કે. પ્લાઝા, લુન્સીકુઈ, નવસારીમાં ૩BHK ફ્લેટ. કિંમત ₹૩૫ લાખ. માળ, કાર્પેટ એરિયા અને સાઇટ વિઝિટ માટે ફોન કે WhatsApp કરો.",
+    images: ["/images/listings/lunsikui-parsi-hospital.webp"],
+  },
+  {
+    slug: "3-bigha-land-shahu-navsari",
+    title: "3 Bigha land, Shahu village",
+    titleGu: "૩ વીઘા જમીન, શાહુ ગામ",
+    type: "plot",
+    price: 10500000,
+    locality: "Shahu",
+    description: "3 bigha land in Shahu village, Navsari taluka. Final price ₹1.05 crore. Call or WhatsApp for the 7/12 extract, exact location and a site visit.",
+    descriptionGu: "નવસારી તાલુકાના શાહુ ગામમાં ૩ વીઘા જમીન. ફાઇનલ કિંમત ₹૧.૦૫ કરોડ. ૭/૧૨ ઉતારો, ચોક્કસ લોકેશન અને સાઇટ વિઝિટ માટે ફોન કે WhatsApp કરો.",
+    images: ["/images/listings/navsari-district-village-road.webp", "/images/listings/navsari-mango-farm-bloom.webp"],
+  },
+].map((l) => ({ status: "available", featured: true, isSample: false, imageUrl: l.images[0] ?? null, ...l }));

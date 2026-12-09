@@ -91,6 +91,84 @@ body {
 
 /* ── Motion system ───────────────────────────────────────── */
 
+/* Lenis smooth-scroll plumbing */
+html.lenis-on,
+html.lenis-on body {
+  height: auto;
+}
+html.lenis-on {
+  scroll-behavior: auto !important;
+}
+
+/* Page-enter transition (template.tsx remounts per navigation) */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Gold shimmer sweep for the hero name */
+@keyframes shimmer {
+  0% { background-position: 130% center; }
+  100% { background-position: -30% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-paper) 42%,
+    var(--color-gold-300) 50%,
+    var(--color-paper) 58%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5.5s ease-in-out 2.2s infinite;
+}
+
+/* Cursor-following spotlight (TiltCard sets --mx/--my) */
+.spotlight-host { position: relative; }
+.spotlight-host .spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.14),
+    transparent 55%
+  );
+}
+.spotlight-host:hover .spotlight { opacity: 1; }
+
+/* Giant outline marquee text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(201 162 39 / 0.35);
+}
+
+/* Scroll cue in hero */
+@keyframes cue-drop {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+.scroll-cue-line {
+  overflow: hidden;
+}
+.scroll-cue-line > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-gold-400);
+  animation: cue-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+
 /* Staggered entrance for hero content (pure CSS, runs once on load) */
 @keyframes rise {
   from { opacity: 0; transform: translateY(22px); }
@@ -124,6 +202,9 @@ body {
   .seal-flame { animation: none !important; }
   .rise, .floaty { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .page-enter { animation: none; }
+  .text-shimmer { animation: none; color: var(--color-paper); background: none; }
+  .scroll-cue-line > span { animation: none; }
   * { scroll-behavior: auto !important; }
 }
 
@@ -135,4 +216,38 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ── Redesign motion layer, 2026-12 (docs/spec/property-redesign.md row 8) ───────────── */
+/* Hero entrance: once on load, 600ms; stagger with style="--d:120ms". */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+/* Hero photos settle from 1.06 inside their frame instead of fading in: they are the
+   LCP element on most pages, and an opacity-0 start delays LCP until the fade runs. */
+@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+.enter-photo img { animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+/* Linked cards lift 4px in 200ms; photos zoom 1.03 inside their frame; underlines draw. */
+.lift { transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.2s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-seal); }
+.zoom img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.zoom:hover img { transform: scale(1.03); }
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.link-draw:hover { background-size: 100% 1.5px; }
+
+/* Phones: leave room for the 64px contact bar fixed to the bottom of the screen. */
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter-photo img { animation: none; }
+  .lift:hover, .zoom:hover img { transform: none; }
+  .link-draw { transition: none; }
 }

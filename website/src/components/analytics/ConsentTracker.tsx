@@ -5,13 +5,17 @@ import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 
 /**
- * DPDP-friendly consent banner + first-party engagement tracker.
- * With consent it records (anonymously): pageviews, section dwell time,
- * max scroll depth, CTA clicks, device class. Never any personal data.
+ * DPDP-friendly consent bar + first-party engagement tracker.
+ * - Everyone (no choice needed): an anonymous page count — path, referrer domain, device class —
+ *   under a per-tab id kept in sessionStorage (gone when the tab closes; no cookie, no localStorage).
+ *   Why: before this, only visitors who pressed "Okay" were counted, so real traffic was unknown.
+ * - After "Okay": the full engagement data (section dwell, scroll depth, CTA clicks, OS, browser).
+ * Never any personal data. Spec: docs/spec/property-redesign.md row 2.
  */
 
 const CONSENT_KEY = "dsb-consent";
 const SID_KEY = "dsb-sid";
+const ANON_SID_KEY = "dsb-anon-sid";
 
 type Ev = { type: string; path: string; locale?: string; name?: string; value?: number };
 
@@ -47,9 +51,26 @@ export function ConsentTracker() {
     setConsent(localStorage.getItem(CONSENT_KEY));
   }, []);
 
-  // start session once consented
+  // start a session: anonymous until (unless) the visitor presses "Okay"
   useEffect(() => {
-    if (consent !== "yes") return;
+    if (consent === "pending") return;
+    const ua0 = navigator.userAgent;
+    const device0 = /Mobi|Android/i.test(ua0) ? (/(iPad|Tablet)/i.test(ua0) ? "tablet" : "mobile") : "desktop";
+    if (consent !== "yes") {
+      let anon = sessionStorage.getItem(ANON_SID_KEY);
+      if (!anon) {
+        anon = crypto.randomUUID();
+        sessionStorage.setItem(ANON_SID_KEY, anon);
+      }
+      sid = anon;
+      let refDomain: string | null = null;
+      try { refDomain = document.referrer ? new URL(document.referrer).hostname : null; } catch { refDomain = null; }
+      fetch("/api/track", { method: "POST", body: JSON.stringify({ sid, session: { anon: true, device: device0, referrer: refDomain } }) }).catch(() => {});
+      const onHideAnon = () => flush(true);
+      window.addEventListener("pagehide", onHideAnon);
+      const iv = setInterval(() => flush(), 10000);
+      return () => { clearInterval(iv); window.removeEventListener("pagehide", onHideAnon); };
+    }
     let stored = localStorage.getItem(SID_KEY);
     if (!stored) {
       stored = crypto.randomUUID();
@@ -94,9 +115,10 @@ export function ConsentTracker() {
 
   // per-page tracking
   useEffect(() => {
-    if (consent !== "yes") return;
+    if (consent === "pending") return;
     const dwellBank = sectionTimes.current;
     track({ type: "pageview", path: pathname, locale });
+    if (consent !== "yes") return; // anonymous mode: the page count only
 
     // scroll depth
     let maxDepth = 0;
@@ -150,30 +172,30 @@ export function ConsentTracker() {
     };
   }, [pathname, consent, locale]);
 
-  if (consent !== null && consent !== "pending") return null;
-  if (consent === "pending") return null;
+  // Show the bar only until the visitor chooses.
+  if (consent !== null) return null;
 
   return (
     <div
-      role="dialog"
-      aria-live="polite"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-gold-500/40 bg-ink-900 px-4 py-4 text-paper sm:bottom-4 sm:left-4 sm:max-w-md sm:rounded-2xl sm:border"
+      role="region"
+      aria-label={t("label")}
+      className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center gap-3 border-t border-gold-500/30 bg-ink-900/95 px-4 py-2 text-paper backdrop-blur lg:bottom-4 lg:left-4 lg:right-auto lg:max-w-xl lg:rounded-full lg:border lg:px-5"
     >
-      <p className="text-sm leading-relaxed">{t("text")}</p>
-      <div className="mt-3 flex gap-3">
-        <button
-          onClick={() => { localStorage.setItem(CONSENT_KEY, "yes"); setConsent("yes"); }}
-          className="rounded-full bg-gold-500 px-5 py-2 text-sm font-semibold text-ink-900"
-        >
-          {t("accept")}
-        </button>
-        <button
-          onClick={() => { localStorage.setItem(CONSENT_KEY, "no"); setConsent("no"); }}
-          className="rounded-full border border-paper/30 px-5 py-2 text-sm"
-        >
-          {t("decline")}
-        </button>
-      </div>
+      <p className="flex-1 text-xs leading-snug sm:text-sm">{t("short")}</p>
+      <button
+        type="button"
+        onClick={() => { localStorage.setItem(CONSENT_KEY, "yes"); setConsent("yes"); }}
+        className="min-h-11 shrink-0 rounded-full bg-gold-500 px-4 text-sm font-semibold text-ink-900 transition hover:bg-gold-400"
+      >
+        {t("accept")}
+      </button>
+      <button
+        type="button"
+        onClick={() => { localStorage.setItem(CONSENT_KEY, "no"); setConsent("no"); }}
+        className="min-h-11 shrink-0 rounded-full px-3 text-sm text-ink-100 underline-offset-4 hover:underline"
+      >
+        {t("decline")}
+      </button>
     </div>
   );
 }
