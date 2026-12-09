@@ -11,3 +11,11 @@
 | P4 | Lighthouse mobile Perf ≥90 (now 67–83 on local prod build; LCP 3.7–4.9 s). Remaining cost: React/Next runtime (~800 ms scripting at 4x CPU), style/layout ~1.6 s on home, 178 KB home HTML (RSC payload). Measure on production URL first | next |
 | — | Brand saffron #e87c1e with white text fails WCAG contrast (2.9:1) on buttons; gold-600 small caps under the logo fails too. Tokens are locked by spec row 10, so needs owner/design OK to darken | open |
 | — | Production promote of the preview + git push are owner actions (both were blocked for the agent) | waiting on owner |
+
+## Now
+- P3 done on branch `redesign/p0-live-source`; preview deployed; waiting on owner: `git push`, review the preview, promote to production.
+
+## Next 3
+1. P4 — Lighthouse mobile Perf ≥90 / LCP ≤2.5 s, measured on production.
+2. Owner photos → replace area photos on the 4 listings.
+3. Owner decisions: saffron contrast token, auto-English on unprefixed URLs, remove the seeded fake testimonials.
