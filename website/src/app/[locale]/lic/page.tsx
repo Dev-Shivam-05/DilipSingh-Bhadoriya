@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { LicTools } from "@/components/lic/LicTools";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +25,8 @@ export default async function LicPage({ params }: { params: Promise<{ locale: st
       <section className="bg-gradient-to-br from-ink-900 to-ink-700 py-14 text-paper">
         <Container>
           <h1 className="flex items-center gap-4 font-display text-4xl font-bold sm:text-5xl">
-            <Icon name="shield" className="h-11 w-11 shrink-0 text-gold-300" /> {t("lic.title")}
+            <Icon name="shield" className="h-11 w-11 shrink-0 text-gold-300" />
+            <SplitReveal text={t("lic.title")} mode="words" trigger="load" delay={0.1} />
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-100">{t("lic.sub")}</p>
         </Container>

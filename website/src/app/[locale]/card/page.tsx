@@ -6,6 +6,7 @@ import { Seal } from "@/components/brand/Seal";
 import { AnchorButton, WhatsAppIcon } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { site, wa } from "@/lib/site";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { ShareCardButton } from "./ShareCardButton";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,8 +26,10 @@ export default async function CardPage({ params }: { params: Promise<{ locale: s
   });
 
   return (
-    <section className="flex min-h-[85vh] items-center justify-center bg-ink-950 px-4 py-16">
-      <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-gold-500/40 bg-gradient-to-b from-ink-900 to-ink-950 text-center shadow-2xl">
+    <section className="flex min-h-[85vh] items-center justify-center bg-ink-950 px-4 py-16" style={{ perspective: "1200px" }}>
+      <TiltCard max={6} className="w-full max-w-sm rounded-3xl">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-gold-500/40 bg-gradient-to-b from-ink-900 to-ink-950 text-center shadow-2xl">
+          <span className="spotlight" aria-hidden />
         <div className="border-b border-gold-500/20 bg-ink-900/60 py-6">
           <Seal size={72} tone="gold" animated className="mx-auto" />
         </div>
@@ -69,10 +72,11 @@ export default async function CardPage({ params }: { params: Promise<{ locale: s
             </p>
           </div>
         </div>
-        <p className="border-t border-gold-500/20 bg-ink-900/60 py-3 text-[10px] uppercase tracking-[0.25em] text-gold-500/70">
-          Est. {site.established} · Navsari
-        </p>
-      </div>
+          <p className="border-t border-gold-500/20 bg-ink-900/60 py-3 text-[10px] uppercase tracking-[0.25em] text-gold-500/70">
+            Est. {site.established} · Navsari
+          </p>
+        </div>
+      </TiltCard>
     </section>
   );
 }

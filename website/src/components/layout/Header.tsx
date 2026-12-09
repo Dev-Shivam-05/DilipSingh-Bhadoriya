@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { SealLockup } from "@/components/brand/Seal";
@@ -23,9 +23,28 @@ export function Header() {
   const locale = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Smart header: slips away scrolling down, returns instantly scrolling up
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      setHidden(y > 140 && y > lastY);
+      lastY = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-800/10 bg-paper/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b border-ink-800/10 bg-paper/90 backdrop-blur transition-all duration-500 ${
+        hidden && !open ? "-translate-y-full" : "translate-y-0"
+      } ${scrolled ? "shadow-lg shadow-ink-900/5" : ""}`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
         <Link href="/" aria-label="Home" onClick={() => setOpen(false)}>
           <SealLockup compact />

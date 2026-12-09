@@ -91,6 +91,84 @@ body {
 
 /* ── Motion system ───────────────────────────────────────── */
 
+/* Lenis smooth-scroll plumbing */
+html.lenis-on,
+html.lenis-on body {
+  height: auto;
+}
+html.lenis-on {
+  scroll-behavior: auto !important;
+}
+
+/* Page-enter transition (template.tsx remounts per navigation) */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Gold shimmer sweep for the hero name */
+@keyframes shimmer {
+  0% { background-position: 130% center; }
+  100% { background-position: -30% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-paper) 42%,
+    var(--color-gold-300) 50%,
+    var(--color-paper) 58%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5.5s ease-in-out 2.2s infinite;
+}
+
+/* Cursor-following spotlight (TiltCard sets --mx/--my) */
+.spotlight-host { position: relative; }
+.spotlight-host .spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.14),
+    transparent 55%
+  );
+}
+.spotlight-host:hover .spotlight { opacity: 1; }
+
+/* Giant outline marquee text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(201 162 39 / 0.35);
+}
+
+/* Scroll cue in hero */
+@keyframes cue-drop {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+.scroll-cue-line {
+  overflow: hidden;
+}
+.scroll-cue-line > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-gold-400);
+  animation: cue-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+
 /* Staggered entrance for hero content (pure CSS, runs once on load) */
 @keyframes rise {
   from { opacity: 0; transform: translateY(22px); }
@@ -124,6 +202,9 @@ body {
   .seal-flame { animation: none !important; }
   .rise, .floaty { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .page-enter { animation: none; }
+  .text-shimmer { animation: none; color: var(--color-paper); background: none; }
+  .scroll-cue-line > span { animation: none; }
   * { scroll-behavior: auto !important; }
 }
 

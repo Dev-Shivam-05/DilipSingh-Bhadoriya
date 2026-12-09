@@ -13,7 +13,7 @@
     "namaste": "Namaste, I am",
     "name": "Dilipsingh Bhadoriya",
     "tagline": "Navsari's one man for property, protection & paperwork",
-    "since": "Trusted since 2007",
+    "since": "Trusted since 2000",
     "sub": "Real estate advisor · LIC agent · Corporator, Navsari–Vijalpore · Free help with government documents",
     "ctaPrimary": "Talk on WhatsApp",
     "ctaSecondary": "Explore services",
@@ -21,10 +21,26 @@
   },
   "doors": {
     "title": "How can I help you today?",
-    "property": { "title": "Property in Navsari", "desc": "Plots, bungalows, flats, rentals — honest local guidance for 18+ years.", "cta": "Browse properties" },
-    "lic": { "title": "LIC & Life Insurance", "desc": "The right policy for your family, and a hand held at claim time.", "cta": "Explore plans & tools" },
-    "documents": { "title": "Government Documents", "desc": "Aadhaar to income certificate — step-by-step guides and free help.", "cta": "Get document help" },
-    "corporator": { "title": "Ward & Civic Issues", "desc": "Streetlight, drainage, roads — raise it, track it, see it resolved.", "cta": "Raise an issue" }
+    "property": {
+      "title": "Property in Navsari",
+      "desc": "Plots, bungalows, flats, rentals — honest local guidance for 25+ years.",
+      "cta": "Browse properties"
+    },
+    "lic": {
+      "title": "LIC & Life Insurance",
+      "desc": "The right policy for your family, and a hand held at claim time.",
+      "cta": "Explore plans & tools"
+    },
+    "documents": {
+      "title": "Government Documents",
+      "desc": "Aadhaar to income certificate — step-by-step guides and free help.",
+      "cta": "Get document help"
+    },
+    "corporator": {
+      "title": "Ward & Civic Issues",
+      "desc": "Streetlight, drainage, roads — raise it, track it, see it resolved.",
+      "cta": "Raise an issue"
+    }
   },
   "stats": {
     "years": "Years of trust",
@@ -38,10 +54,11 @@
     "guides": "Popular document guides",
     "testimonials": "What people of Navsari say",
     "trustTitle": "Why people trust him",
-    "trust1": "18+ years in the same office, same neighbourhood",
+    "trust1": "25+ years in the same office, same neighbourhood",
     "trust2": "Elected corporator — answerable to you",
     "trust3": "Document help is free — always has been",
-    "verified": "Verified on Justdial"
+    "verified": "Verified on Justdial",
+    "manifesto": "Property. Protection. Paperwork. Since 2000, one door in Vijalpore has opened for them all."
   },
   "common": {
     "whatsapp": "WhatsApp",
@@ -145,7 +162,12 @@
     "yourToken": "Your token number",
     "keepToken": "Save this token to check your status anytime.",
     "notFound": "No request found for this token.",
-    "status": { "received": "Received", "in_progress": "In progress", "ready": "Ready — collect it", "done": "Completed" }
+    "status": {
+      "received": "Received",
+      "in_progress": "In progress",
+      "ready": "Ready — collect it",
+      "done": "Completed"
+    }
   },
   "corporator": {
     "title": "Corporator's Desk",
@@ -153,12 +175,23 @@
     "raiseTitle": "Raise a civic issue",
     "raiseSub": "Streetlight, drainage, road, water, garbage — report it here, track it publicly.",
     "category": "Issue type",
-    "cat": { "streetlight": "Streetlight", "drainage": "Drainage", "road": "Road", "water": "Water supply", "garbage": "Garbage", "other": "Other" },
+    "cat": {
+      "streetlight": "Streetlight",
+      "drainage": "Drainage",
+      "road": "Road",
+      "water": "Water supply",
+      "garbage": "Garbage",
+      "other": "Other"
+    },
     "areaLabel": "Street / society / landmark",
     "describe": "Describe the issue",
     "boardTitle": "Public issue board",
     "boardSub": "Every complaint, its status, in the open. That is accountability.",
-    "status": { "received": "Received", "in_progress": "In progress", "resolved": "Resolved" },
+    "status": {
+      "received": "Received",
+      "in_progress": "In progress",
+      "resolved": "Resolved"
+    },
     "officeHours": "Meet in person",
     "officeText": "Jai Shaktinagar Society, Near Shivaji Chowk, Ramnagar, Vijalpore, Navsari. Every day 6–8 pm."
   },
@@ -166,17 +199,46 @@
     "title": "The Story of Dilipsingh Bhadoriya",
     "sub": "From one small office in Vijalpore to the trust of a whole town",
     "timeline": [
-      { "year": "2007", "title": "The first desk", "text": "Started as a property advisor in Vijalpore with one belief — never let a customer regret trusting you." },
-      { "year": "2010", "title": "The LIC agency", "text": "Became an LIC agent so families he served could also be protected, not just housed." },
-      { "year": "2015", "title": "The free seva", "text": "What began as helping neighbours with forms became a daily free service — thousands of documents since." },
-      { "year": "2021", "title": "Elected corporator", "text": "The neighbourhood he served for years sent him to the Navsari–Vijalpore Municipality as their voice." },
-      { "year": "Today", "title": "Still at the same desk", "text": "Same office, same phone number, same promise: your work is my responsibility." }
+      {
+        "year": "2000",
+        "title": "The first desk",
+        "text": "Started as a property advisor in Vijalpore with one belief — never let a customer regret trusting you."
+      },
+      {
+        "year": "2010",
+        "title": "The LIC agency",
+        "text": "Became an LIC agent so families he served could also be protected, not just housed."
+      },
+      {
+        "year": "2015",
+        "title": "The free seva",
+        "text": "What began as helping neighbours with forms became a daily free service — thousands of documents since."
+      },
+      {
+        "year": "2021",
+        "title": "Elected corporator",
+        "text": "The neighbourhood he served for years sent him to the Navsari–Vijalpore Municipality as their voice."
+      },
+      {
+        "year": "Today",
+        "title": "Still at the same desk",
+        "text": "Same office, same phone number, same promise: your work is my responsibility."
+      }
     ],
     "valuesTitle": "What he stands for",
     "values": [
-      { "title": "Honesty over commission", "text": "A deal that is wrong for you is wrong for him — he will tell you so." },
-      { "title": "Seva without a fee", "text": "Government paperwork help has never cost a rupee." },
-      { "title": "Available, always", "text": "Corporator, agent or neighbour — the door at Shivaji Chowk is open." }
+      {
+        "title": "Honesty over commission",
+        "text": "A deal that is wrong for you is wrong for him — he will tell you so."
+      },
+      {
+        "title": "Seva without a fee",
+        "text": "Government paperwork help has never cost a rupee."
+      },
+      {
+        "title": "Available, always",
+        "text": "Corporator, agent or neighbour — the door at Shivaji Chowk is open."
+      }
     ]
   },
   "card": {

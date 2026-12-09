@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guides, guideCategories } from "@/content/guides";
 import { GuideLibrary } from "@/components/documents/GuideLibrary";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Container, SectionHeading, Card } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { SevaTracker } from "@/components/documents/SevaTracker";
@@ -27,7 +28,8 @@ export default async function DocumentsPage({ params }: { params: Promise<{ loca
       <section className="bg-gradient-to-br from-saffron-600 to-saffron-500 py-14 text-white">
         <Container>
           <h1 className="flex items-center gap-4 font-display text-4xl font-bold sm:text-5xl">
-            <Icon name="fileText" className="h-11 w-11 shrink-0" /> {t("documents.title")}
+            <Icon name="fileText" className="h-11 w-11 shrink-0" />
+            <SplitReveal text={t("documents.title")} mode="words" trigger="load" delay={0.1} />
           </h1>
           <p className="mt-3 max-w-2xl text-lg opacity-95">{t("documents.sub")}</p>
         </Container>

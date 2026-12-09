@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { ConsentTracker } from "@/components/analytics/ConsentTracker";
+import { ExperienceProvider } from "@/components/motion/ExperienceProvider";
+import { Preloader } from "@/components/motion/Preloader";
 import { GlobalJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 import "../globals.css";
@@ -78,6 +80,8 @@ export default async function LocaleLayout({
       <body className="flex min-h-screen flex-col">
         <GlobalJsonLd />
         <NextIntlClientProvider>
+          <ExperienceProvider />
+          <Preloader />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

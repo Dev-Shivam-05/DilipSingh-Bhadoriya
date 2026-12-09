@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { db } from "@/lib/db";
 import { Container, SectionHeading, Card } from "@/components/ui";
 import { ListingCard } from "@/components/property/ListingCard";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { PropertyCalculators } from "@/components/property/PropertyCalculators";
 
@@ -40,7 +41,9 @@ export default async function PropertyPage({
     <>
       <section className="bg-ink-900 py-14 text-paper">
         <Container>
-          <h1 className="font-display text-4xl font-bold sm:text-5xl">{t("property.title")}</h1>
+          <h1 className="font-display text-4xl font-bold sm:text-5xl">
+            <SplitReveal text={t("property.title")} mode="words" trigger="load" delay={0.1} />
+          </h1>
           <p className="mt-3 text-lg text-ink-100">{t("property.sub")}</p>
         </Container>
       </section>

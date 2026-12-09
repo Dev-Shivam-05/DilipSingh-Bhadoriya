@@ -3,9 +3,9 @@ export const site = {
   nameGu: "દિલીપસિંહ ભદોરિયા",
   nameHi: "दिलीपसिंह भदौरिया",
   tagline: {
-    en: "Navsari's one man for property, protection & paperwork — trusted since 2007.",
-    gu: "મિલકત, વીમો અને સરકારી કામકાજ — નવસારીનો એક વિશ્વાસુ ચહેરો, ૨૦૦૭થી.",
-    hi: "संपत्ति, बीमा और सरकारी कामकाज — नवसारी का एक भरोसेमंद चेहरा, 2007 से।",
+    en: "Navsari's one man for property, protection & paperwork — trusted since 2000.",
+    gu: "મિલકત, વીમો અને સરકારી કામકાજ — નવસારીનો એક વિશ્વાસુ ચહેરો, ૨૦૦૦થી.",
+    hi: "संपत्ति, बीमा और सरकारी कामकाज — नवसारी का एक भरोसेमंद चेहरा, 2000 से।",
   },
   phone: "919033964776",
   phoneDisplay: "+91 90339 64776",
@@ -17,7 +17,7 @@ export const site = {
     state: "Gujarat",
     pin: "396445",
   },
-  established: 2007,
+  established: 2000,
   justdial:
     "https://www.justdial.com/Navsari/Dilipsingh-Bhadoriya-Vijalpore/9999P2637-2637-170728105657-X8T8_BZDET",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dilipsinghbhadoriya.vercel.app",

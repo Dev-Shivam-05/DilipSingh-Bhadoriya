@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { Container, SectionHeading, Card, Badge } from "@/components/ui";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { CivicIssueForm } from "@/components/corporator/CivicIssueForm";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 
 // ISR: board stays fast; status updates from admin revalidate it
 export const revalidate = 60;
@@ -49,7 +50,8 @@ export default async function CorporatorPage({ params }: { params: Promise<{ loc
         <Container className="relative grid items-center gap-8 lg:grid-cols-[1fr_280px]">
           <div>
             <h1 className="flex items-center gap-4 font-display text-4xl font-bold sm:text-5xl">
-              <Icon name="landmark" className="h-11 w-11 shrink-0 text-gold-300" /> {t("title")}
+              <Icon name="landmark" className="h-11 w-11 shrink-0 text-gold-300" />
+              <SplitReveal text={t("title")} mode="words" trigger="load" delay={0.1} />
             </h1>
             <p className="mt-3 max-w-2xl text-lg text-ink-100">{t("sub")}</p>
             <div className="mt-6 rounded-2xl border border-gold-500/30 bg-ink-900/70 p-5">
