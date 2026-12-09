@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   emi, emiBreakdown, gujaratStampDuty, humanLifeValue,
-  endowmentMaturityEstimate, premiumEstimate, formatINR,
+  endowmentMaturityEstimate, premiumEstimate, formatINR, formatINRShort,
 } from "./calculators";
 
 describe("emi", () => {
@@ -61,5 +61,14 @@ describe("estimators", () => {
 describe("formatINR", () => {
   it("uses Indian digit grouping", () => {
     expect(formatINR(1234567)).toBe("₹12,34,567");
+  });
+});
+
+describe("formatINRShort", () => {
+  it("formats crore, lakh and small values", () => {
+    expect(formatINRShort(10500000)).toBe("₹1.05 Cr");
+    expect(formatINRShort(1800000)).toBe("₹18 L");
+    expect(formatINRShort(4350000)).toBe("₹43.5 L");
+    expect(formatINRShort(8500)).toBe("₹8,500");
   });
 });

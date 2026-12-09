@@ -80,7 +80,12 @@
     "thanks": "Received! You will get a reply very soon.",
     "error": "Something went wrong. Please try WhatsApp instead.",
     "estimate": "This is an approximate illustration, not an official quote.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "areaPhoto": "Area photo — not the actual property",
+    "photosSoon": "Property photos coming soon",
+    "askPhotos": "Ask for photos on WhatsApp",
+    "photo": "Photo",
+    "viewDetails": "View details"
   },
   "consent": {
     "text": "This site uses privacy-friendly, first-party analytics to improve the experience. No personal data is collected without your consent.",
@@ -109,7 +114,27 @@
     "femaleOwner": "Registering in a woman's name (registration fee waived)",
     "stampDuty": "Stamp duty (4.9%)",
     "registrationFee": "Registration fee (1%)",
-    "totalCost": "Total government cost"
+    "totalCost": "Total government cost",
+    "budgetAll": "Any budget",
+    "b_u20": "Under ₹20 L",
+    "b_20_40": "₹20–40 L",
+    "b_40_100": "₹40 L–1 Cr",
+    "b_100p": "Above ₹1 Cr",
+    "type_plot": "Land / Plot",
+    "type_bungalow": "Bungalow",
+    "type_flat": "Flat",
+    "type_commercial": "Shop / Commercial",
+    "type_rental": "Rental",
+    "visitTitle": "Book a site visit",
+    "visitDay": "Preferred day",
+    "day_today": "Today",
+    "day_tomorrow": "Tomorrow",
+    "day_weekend": "This weekend",
+    "day_call": "Call me to fix a time",
+    "visitCta": "Request visit",
+    "noResults": "Nothing in this range right now — tell me what you need below and I will call you.",
+    "count": "properties",
+    "waPhotos": "Namaste Dilipsingh bhai, please send photos of this property: "
   },
   "lic": {
     "title": "LIC & Life Insurance",

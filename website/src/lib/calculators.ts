@@ -67,3 +67,12 @@ export function premiumEstimate(sumAssured: number, age: number, termYears: numb
 export function formatINR(n: number): string {
   return "₹" + n.toLocaleString("en-IN");
 }
+
+/** Short Indian price for cards: ₹1.05 Cr, ₹18 L, ₹8,500 (values under 1 lakh stay full). */
+export function formatINRShort(n: number): string {
+  // Trim trailing zeros so 1,05,00,000 reads "1.05 Cr" and 18,00,000 reads "18 L".
+  const trim = (v: number) => String(Number(v.toFixed(2)));
+  if (n >= 1_00_00_000) return `₹${trim(n / 1_00_00_000)} Cr`;
+  if (n >= 1_00_000) return `₹${trim(n / 1_00_000)} L`;
+  return formatINR(n);
+}

@@ -24,6 +24,8 @@ model Listing {
   description String
   descriptionGu String?
   imageUrl    String?
+  // Gallery (up to 10). Added in prod with an additive ALTER TABLE — never `prisma db push` here (shared DB, see docs/RISK.md).
+  images      String[] @default([])
   featured    Boolean  @default(false)
   isSample    Boolean  @default(false)
   createdAt   DateTime @default(now())
