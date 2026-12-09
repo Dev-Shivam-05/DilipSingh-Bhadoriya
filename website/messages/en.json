@@ -58,7 +58,18 @@
     "trust2": "Elected corporator — answerable to you",
     "trust3": "Document help is free — always has been",
     "verified": "Verified on Justdial",
-    "manifesto": "Property. Protection. Paperwork. Since 2000, one door in Vijalpore has opened for them all."
+    "manifesto": "Property. Protection. Paperwork. Since 2000, one door in Vijalpore has opened for them all.",
+    "heroEyebrow": "Vijalpore, Navsari · since 2000",
+    "heroTitle": "Buy property in Navsari with Dilipsingh Bhadoriya",
+    "heroFact": "{count} properties available now, from {min}",
+    "heroSub": "Land, flats and shops — every listing checked by him in person. Also your LIC agent, your ward corporator, and free help with government papers.",
+    "ctaProperties": "See properties",
+    "ctaWhatsapp": "WhatsApp Dilipsingh",
+    "listingsTitle": "Properties available now",
+    "listingsSub": "Call or WhatsApp for papers, size and a site visit.",
+    "servicesTitle": "Three more ways he helps Navsari",
+    "closeTitle": "Talk to Dilipsingh today",
+    "closeHours": "Office open every day, 9 am – 8 pm"
   },
   "common": {
     "whatsapp": "WhatsApp",
@@ -85,12 +96,21 @@
     "photosSoon": "Property photos coming soon",
     "askPhotos": "Ask for photos on WhatsApp",
     "photo": "Photo",
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "contactBar": "Quick contact",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "directions": "Get directions"
   },
   "consent": {
     "text": "This site uses privacy-friendly, first-party analytics to improve the experience. No personal data is collected without your consent.",
     "accept": "Okay",
-    "decline": "No thanks"
+    "decline": "No thanks",
+    "short": "Visits are counted anonymously. Allow detailed usage stats too? No personal data.",
+    "label": "Privacy"
   },
   "property": {
     "title": "Property in Navsari",
@@ -284,7 +304,8 @@
     "made": "Made with pride for Navsari.",
     "quick": "Quick links",
     "services": "Services",
-    "disclaimer": "LIC calculators show approximate illustrations only; actual values depend on LIC's declared bonuses and plan terms."
+    "disclaimer": "LIC calculators show approximate illustrations only; actual values depend on LIC's declared bonuses and plan terms.",
+    "photoCredits": "Area photos on listings: Wikimedia Commons (CC BY-SA 4.0 or public domain); the author is credited under each photo."
   },
   "notFound": {
     "title": "Page not found",

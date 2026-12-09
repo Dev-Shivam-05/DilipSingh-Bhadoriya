@@ -2,151 +2,151 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { db } from "@/lib/db";
-import { site, wa, yearsOfService } from "@/lib/site";
+import { site, wa } from "@/lib/site";
+import { formatINRShort } from "@/lib/calculators";
 import { guides } from "@/content/guides";
 import { Seal } from "@/components/brand/Seal";
-import { Container, SectionHeading, ButtonLink, AnchorButton, Card, WhatsAppIcon } from "@/components/ui";
-import { Icon, type IconName } from "@/components/ui/icons";
-import { Reveal } from "@/components/ui/Reveal";
-import { SplitReveal } from "@/components/motion/SplitReveal";
-import { GateFade } from "@/components/motion/GateFade";
-import { HeroScrub } from "@/components/motion/HeroScrub";
-import { TiltCard } from "@/components/motion/TiltCard";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { Parallax } from "@/components/motion/Parallax";
-import { Marquee } from "@/components/motion/Marquee";
+import { Section, SectionHeading, ButtonLink, AnchorButton, Card, Container, WhatsAppIcon } from "@/components/ui";
+import { Icon } from "@/components/ui/icons";
+import { OpenNow } from "@/components/ui/OpenNow";
 import { WordsScrub } from "@/components/motion/WordsScrub";
-import { Counter } from "@/components/home/Counter";
 import { ListingCard } from "@/components/property/ListingCard";
 import type { Locale } from "@/i18n/routing";
 
 // ISR: served static-fast; admin edits bust it via revalidatePath
 export const revalidate = 120;
 
+/**
+ * Home, property-first (docs/spec/property-redesign.md rows 1, 5, 6).
+ * Order: hero → properties → other services → one type moment → trust → guides → reviews → contact.
+ */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
   const loc = locale as Locale;
 
-  const [featured, testimonials] = await Promise.all([
-    db.listing.findMany({ where: { featured: true }, take: 3, orderBy: { createdAt: "desc" } }),
+  const [featured, available, testimonials] = await Promise.all([
+    db.listing.findMany({ where: { featured: true }, take: 4, orderBy: { createdAt: "desc" } }),
+    db.listing.findMany({ where: { status: "available" }, select: { price: true, type: true } }),
     db.testimonial.findMany({ where: { approved: true }, take: 6, orderBy: { createdAt: "desc" } }),
   ]);
+  const forSale = available.filter((l) => l.type !== "rental");
+  const minPrice = forSale.length ? Math.min(...forSale.map((l) => l.price)) : null;
   const popularGuides = guides.filter((g) => g.popular).slice(0, 4);
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${site.address.street}, ${site.address.locality}, ${site.address.city}`,
+  )}`;
 
-  const doors: { key: string; href: string; icon: IconName; grad: string }[] = [
-    { key: "property", href: "/property", icon: "home", grad: "from-ink-800 to-ink-600" },
-    { key: "lic", href: "/lic", icon: "shield", grad: "from-gold-600 to-gold-500" },
-    { key: "documents", href: "/documents", icon: "fileText", grad: "from-saffron-600 to-saffron-500" },
-    { key: "corporator", href: "/corporator", icon: "landmark", grad: "from-ink-700 to-ink-600" },
-  ];
+  const services = [
+    { key: "lic", href: "/lic", image: "/images/garland.webp", alt: "Dilipsingh Bhadoriya greeting with folded hands" },
+    { key: "documents", href: "/documents", image: "/images/counselling.webp", alt: "Dilipsingh Bhadoriya helping two women with their papers" },
+    { key: "corporator", href: "/corporator", image: "/images/speaking.webp", alt: "Dilipsingh Bhadoriya speaking to residents at a ward meeting" },
+  ] as const;
 
   return (
     <>
-      {/* ── HERO ─────────────────────────────────────────────── */}
-      <section data-track-section="hero" className="relative overflow-hidden bg-ink-950 text-paper">
-        <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden>
-          <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gold-500 blur-[140px]" />
-          <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-saffron-500 blur-[140px]" />
-        </div>
-        <HeroScrub className="relative">
-          <Container className="relative grid min-h-[88vh] items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr]">
-            <div>
-              <GateFade delay={0.05} className="mb-6 flex items-center gap-4">
-                <Seal size={72} tone="gold" animated />
-                <p className="text-sm uppercase tracking-[0.3em] text-gold-300">{t("hero.since")}</p>
-              </GateFade>
-              <GateFade delay={0.18}>
-                <p className="text-lg text-gold-300">{t("hero.namaste")}</p>
-              </GateFade>
-              <h1 className="mt-1 font-display text-5xl font-bold leading-tight text-paper sm:text-6xl lg:text-7xl">
-                <SplitReveal text={t("hero.name")} trigger="load" delay={0.25} />
-              </h1>
-              <GateFade delay={0.55}>
-                <p className="mt-4 max-w-xl text-xl leading-relaxed text-ink-100">{t("hero.tagline")}</p>
-              </GateFade>
-              <GateFade delay={0.68}>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-100/70">{t("hero.sub")}</p>
-              </GateFade>
-              <GateFade delay={0.82} className="mt-8 flex flex-wrap gap-4">
-                <Magnetic>
-                  <AnchorButton
-                    href={wa(t("hero.waMessage"))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-cta="hero-whatsapp"
-                  >
-                    <WhatsAppIcon /> {t("hero.ctaPrimary")}
-                  </AnchorButton>
-                </Magnetic>
-                <Magnetic>
-                  <ButtonLink href="/documents" variant="outline" className="!text-paper !border-paper/30 hover:!border-gold-400 hover:!text-gold-300" data-track-cta="hero-services">
-                    {t("hero.ctaSecondary")}
-                  </ButtonLink>
-                </Magnetic>
-              </GateFade>
+      {/* ── HERO: one screen, photo + name + both contact actions visible on a 390px phone ── */}
+      <section data-track-section="hero" className="bg-paper">
+        <Container className="grid items-center gap-6 pb-10 pt-4 sm:gap-10 sm:pt-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-12">
+          <div className="enter relative lg:order-2" style={{ ["--d" as string]: "60ms" }}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-ink-100 sm:aspect-[4/3] lg:aspect-[4/5]">
+              <Image
+                src="/images/suit.webp"
+                alt={site.name}
+                fill
+                priority
+                sizes="(max-width:1024px) 100vw, 45vw"
+                className="object-cover object-[50%_20%]"
+              />
             </div>
+            <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-ink-900/90 py-1.5 pl-1.5 pr-4 text-paper backdrop-blur sm:bottom-5 sm:left-5">
+              <Seal size={28} tone="gold" />
+              <span className="text-xs font-semibold sm:text-sm">{t("hero.since")}</span>
+            </div>
+          </div>
 
-            <GateFade delay={0.4} className="relative mx-auto hidden w-full max-w-sm md:block">
-              {/* halo ring behind the frame */}
-              <div className="floaty absolute -right-10 -top-10 opacity-15" aria-hidden>
-                <Seal size={220} tone="gold" />
-              </div>
-              <Parallax speed={0.28}>
-                <TiltCard max={4} spotlight={false}>
-                  <div className="arch-frame relative border-[5px] border-gold-500/60 shadow-[0_30px_70px_-20px_rgba(201,162,39,0.4)]">
-                    <Image
-                      src="/images/hero.webp"
-                      alt={site.name}
-                      width={720}
-                      height={796}
-                      priority
-                      className="h-[28rem] w-full object-cover object-top"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" aria-hidden />
-                  </div>
-                </TiltCard>
-              </Parallax>
-              {/* floating credential badge */}
-              <div className="absolute -bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-gold-500/50 bg-ink-900/95 px-5 py-2.5 shadow-xl backdrop-blur">
-                <Seal size={26} tone="gold" />
-                <span className="text-sm font-semibold text-gold-300">
-                  {yearsOfService()}+ {t("stats.years")} · Navsari
-                </span>
-              </div>
-            </GateFade>
-          </Container>
-
-          {/* scroll cue */}
-          <GateFade delay={1.1} className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex">
-            <span className="text-[10px] uppercase tracking-[0.35em] text-gold-300/70">Scroll</span>
-            <span className="scroll-cue-line h-10 w-px bg-gold-500/20"><span /></span>
-          </GateFade>
-        </HeroScrub>
-      </section>
-
-      {/* ── STATS ────────────────────────────────────────────── */}
-      <section data-track-section="stats" className="border-b border-ink-800/10 bg-paper-dark">
-        <Container className="grid grid-cols-2 gap-8 py-12 text-center md:grid-cols-4">
-          {[
-            { to: yearsOfService(), key: "years" },
-            { to: 4000, key: "families" },
-            { to: 10000, key: "documents" },
-            { to: 850, key: "deals" },
-          ].map((s) => (
-            <div key={s.key}>
-              <p className="font-display text-4xl font-bold text-ink-800">
-                <Counter to={s.to} />
+          <div className="lg:order-1">
+            <p className="enter text-xs font-semibold uppercase tracking-[0.22em] text-gold-600" style={{ ["--d" as string]: "0ms" }}>
+              {t("home.heroEyebrow")}
+            </p>
+            <h1
+              className="enter mt-3 font-display text-[2.1rem] font-bold leading-[1.08] text-ink-900 sm:text-5xl lg:text-[3.25rem]"
+              style={{ ["--d" as string]: "100ms" }}
+            >
+              {t("home.heroTitle")}
+            </h1>
+            {minPrice !== null && (
+              <p className="enter mt-4 inline-flex items-center gap-2 rounded-full bg-saffron-100 px-4 py-1.5 text-sm font-semibold text-saffron-600" style={{ ["--d" as string]: "180ms" }}>
+                <Icon name="home" className="h-4 w-4" />
+                {t("home.heroFact", { count: forSale.length, min: formatINRShort(minPrice) })}
               </p>
-              <p className="mt-1 text-sm text-ink-700/70">{t(`stats.${s.key}`)}</p>
+            )}
+            <p className="enter mt-4 hidden max-w-xl text-lg leading-relaxed text-ink-700 sm:block" style={{ ["--d" as string]: "240ms" }}>
+              {t("home.heroSub")}
+            </p>
+            <div className="enter mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row" style={{ ["--d" as string]: "300ms" }}>
+              <ButtonLink href="/property" data-track-cta="hero-properties" className="!text-base">
+                <Icon name="home" className="h-5 w-5" /> {t("home.ctaProperties")}
+              </ButtonLink>
+              <AnchorButton
+                href={wa(t("hero.waMessage"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline"
+                data-track-cta="hero-whatsapp"
+                className="!text-base"
+              >
+                <WhatsAppIcon /> {t("home.ctaWhatsapp")}
+              </AnchorButton>
             </div>
-          ))}
+          </div>
         </Container>
       </section>
 
-      {/* ── MANIFESTO ────────────────────────────────────────── */}
-      <section data-track-section="manifesto" className="py-24 sm:py-32">
+      {/* ── PROPERTIES ─────────────────────────────────────────────────────────── */}
+      <Section tone="white" track="listings">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading title={t("home.listingsTitle")} sub={t("home.listingsSub")} />
+          <Link href="/property" className="link-draw mb-8 inline-flex min-h-11 items-center text-sm font-semibold text-gold-600">
+            {t("home.viewAll")} →
+          </Link>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {featured.map((l) => (
+            <ListingCard key={l.id} listing={l} />
+          ))}
+        </div>
+      </Section>
+
+      {/* ── OTHER SERVICES: photo-led cards ────────────────────────────────────── */}
+      <Section tone="paper" track="doors">
+        <SectionHeading title={t("home.servicesTitle")} />
+        <div className="grid gap-6 md:grid-cols-3">
+          {services.map((s) => (
+            <Link
+              key={s.key}
+              href={s.href}
+              data-track-cta={`door-${s.key}`}
+              className="lift zoom group flex flex-col overflow-hidden rounded-2xl border border-ink-800/10 bg-white"
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden">
+                <Image src={s.image} alt={s.alt} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-top" />
+              </span>
+              <span className="flex flex-1 flex-col p-6">
+                <span className="font-display text-xl font-bold text-ink-800">{t(`doors.${s.key}.title`)}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-700">{t(`doors.${s.key}.desc`)}</span>
+                <span className="mt-4 text-sm font-semibold text-gold-600">
+                  <span className="link-draw">{t(`doors.${s.key}.cta`)}</span> →
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* ── THE ONE MOMENT: words light up as the reader scrolls through ──────── */}
+      <section data-track-section="manifesto" className="flex min-h-[70svh] items-center bg-paper-dark py-20">
         <Container>
           <WordsScrub
             text={t("home.manifesto")}
@@ -155,70 +155,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Container>
       </section>
 
-      {/* ── FOUR DOORS ───────────────────────────────────────── */}
-      <section data-track-section="doors" className="py-16">
-        <Container>
-          <SectionHeading title={t("doors.title")} />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {doors.map((d, i) => (
-              <Reveal key={d.key} delay={i * 90}>
-                <TiltCard className="h-full rounded-2xl">
-                  <Link
-                    href={d.href}
-                    data-track-cta={`door-${d.key}`}
-                    className={`group relative block h-full overflow-hidden rounded-2xl bg-gradient-to-br p-6 text-paper shadow-lg transition-shadow duration-300 hover:shadow-2xl ${d.grad}`}
-                  >
-                    <span className="spotlight" aria-hidden />
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 transition-transform duration-300 group-hover:scale-110">
-                      <Icon name={d.icon} className="h-7 w-7 text-gold-300" />
-                    </span>
-                    <h3 className="mt-4 font-display text-xl font-bold">{t(`doors.${d.key}.title`)}</h3>
-                    <p className="mt-2 min-h-12 text-sm leading-relaxed opacity-85">{t(`doors.${d.key}.desc`)}</p>
-                    <p className="mt-4 text-sm font-semibold text-gold-300 group-hover:underline">
-                      {t(`doors.${d.key}.cta`)} →
-                    </p>
-                  </Link>
-                </TiltCard>
-              </Reveal>
-            ))}
+      {/* ── TRUST: the one dark band ───────────────────────────────────────────── */}
+      <Section tone="ink" track="trust">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-2xl">
+            <Image src="/images/stage.webp" alt="Dilipsingh Bhadoriya with residents at a community event" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover object-top" />
           </div>
-        </Container>
-      </section>
-
-      {/* ── LATEST LISTINGS ──────────────────────────────────── */}
-      <section data-track-section="listings" className="bg-white py-16">
-        <Container>
-          <div className="flex items-end justify-between">
-            <SectionHeading title={t("home.latestListings")} />
-            <Link href="/property" className="mb-8 shrink-0 text-sm font-semibold text-gold-600 hover:underline">
-              {t("home.viewAll")} →
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {featured.map((l, i) => (
-              <Reveal key={l.id} delay={i * 90}>
-                <ListingCard listing={l} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── TRUST + PHOTO ────────────────────────────────────── */}
-      <section data-track-section="trust" className="bg-ink-900 py-16 text-paper">
-        <Container className="grid items-center gap-10 lg:grid-cols-2">
-          <Parallax speed={0.35} className="mx-auto max-w-sm">
-            <div className="arch-frame border-4 border-gold-500/50">
-              <Image src="/images/speaking.webp" alt="Dilipsingh Bhadoriya addressing the public" width={720} height={957} className="h-full w-full object-cover object-top" style={{ aspectRatio: "4/5" }} />
-            </div>
-          </Parallax>
           <div>
             <SectionHeading title={t("home.trustTitle")} tone="dark" />
-            <ul className="space-y-5">
+            <ul className="space-y-6">
               {(["trust1", "trust2", "trust3"] as const).map((k) => (
                 <li key={k} className="flex items-start gap-4">
-                  <Seal size={30} tone="gold" />
-                  <p className="text-lg text-ink-100">{t(`home.${k}`)}</p>
+                  <span className="mt-0.5 shrink-0"><Seal size={32} tone="gold" /></span>
+                  <p className="text-lg leading-relaxed text-ink-100">{t(`home.${k}`)}</p>
                 </li>
               ))}
             </ul>
@@ -226,73 +175,89 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href={site.justdial}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full border border-gold-500/40 px-5 py-2 text-sm text-gold-300 hover:bg-gold-500/10"
+              data-track-cta="trust-justdial"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-500/40 px-5 text-sm font-semibold text-gold-300 transition hover:-translate-y-px hover:bg-gold-500/10"
             >
               <Icon name="checkCircle" className="h-4 w-4" /> {t("home.verified")} ↗
             </a>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
 
-      {/* ── POPULAR GUIDES ───────────────────────────────────── */}
-      <section data-track-section="guides" className="py-16">
-        <Container>
-          <div className="flex items-end justify-between">
-            <SectionHeading title={t("home.guides")} />
-            <Link href="/documents" className="mb-8 shrink-0 text-sm font-semibold text-gold-600 hover:underline">
-              {t("home.viewAll")} →
+      {/* ── DOCUMENT GUIDES ────────────────────────────────────────────────────── */}
+      <Section tone="white" track="guides">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading title={t("home.guides")} />
+          <Link href="/documents" className="link-draw mb-8 inline-flex min-h-11 items-center text-sm font-semibold text-gold-600">
+            {t("home.viewAll")} →
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {popularGuides.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/documents/${g.slug}`}
+              data-track-cta={`guide-${g.slug}`}
+              className="lift flex h-full flex-col rounded-2xl border border-ink-800/10 bg-paper p-6"
+            >
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-saffron-100 text-saffron-600">
+                <Icon name={g.icon} className="h-6 w-6" />
+              </span>
+              <span className="mt-4 flex-1 font-semibold leading-snug text-ink-800">{g.title[loc]}</span>
+              <span className="mt-4 text-sm font-semibold text-gold-600">
+                <span className="link-draw">{t("common.readGuide")}</span> →
+              </span>
             </Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {popularGuides.map((g, i) => (
-              <Reveal key={g.slug} delay={i * 90}>
-                <Link
-                  href={`/documents/${g.slug}`}
-                  data-track-cta={`guide-${g.slug}`}
-                  className="block h-full rounded-2xl border border-ink-800/10 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-seal"
-                >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-saffron-100 text-saffron-600">
-                    <Icon name={g.icon} className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-3 font-semibold leading-snug text-ink-800">{g.title[loc]}</h3>
-                  <p className="mt-3 text-sm font-semibold text-gold-600">{t("common.readGuide")} →</p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+          ))}
+        </div>
+      </Section>
 
-      {/* ── SIGNATURE MARQUEE ────────────────────────────────── */}
-      <section aria-hidden className="overflow-hidden bg-white py-10">
-        <Marquee baseSpeed={50}>
-          <span className="text-outline whitespace-nowrap px-6 font-display text-6xl font-bold sm:text-8xl">
-            {site.name} · {site.nameGu} ·&nbsp;
-          </span>
-        </Marquee>
-      </section>
-
-      {/* ── TESTIMONIALS ─────────────────────────────────────── */}
-      <section data-track-section="testimonials" className="bg-paper-dark py-16">
-        <Container>
+      {/* ── REVIEWS (approved in /admin/testimonials) ──────────────────────────── */}
+      {testimonials.length > 0 && (
+        <Section tone="paper" track="testimonials">
           <SectionHeading title={t("home.testimonials")} />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((tm, i) => (
-              <Reveal key={tm.id} delay={(i % 3) * 90}>
-                <Card className="flex h-full flex-col">
-                  <p className="flex-1 leading-relaxed text-ink-800">“{tm.message}”</p>
-                  <div className="mt-4 border-t border-ink-800/10 pt-3">
-                    <p className="font-semibold text-ink-800">{tm.name}</p>
-                    <p className="text-xs text-ink-700/60">
-                      {tm.locality} · {t(`nav.${tm.service === "civic" ? "corporator" : tm.service}` as never)}
-                    </p>
-                  </div>
-                </Card>
-              </Reveal>
+            {testimonials.map((tm) => (
+              <Card key={tm.id} className="flex h-full flex-col">
+                <p className="flex-1 leading-relaxed text-ink-800">“{tm.message}”</p>
+                <div className="mt-4 border-t border-ink-800/10 pt-3">
+                  <p className="font-semibold text-ink-800">{tm.name}</p>
+                  <p className="text-xs text-ink-700/70">
+                    {tm.locality} · {t(`nav.${tm.service === "civic" ? "corporator" : tm.service}` as never)}
+                  </p>
+                </div>
+              </Card>
             ))}
           </div>
-        </Container>
-      </section>
+        </Section>
+      )}
+
+      {/* ── CONTACT CLOSE ──────────────────────────────────────────────────────── */}
+      <Section tone="sand" track="contact-close">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 className="font-display text-4xl font-bold leading-tight text-ink-900 sm:text-5xl">{t("home.closeTitle")}</h2>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-ink-700">
+              <OpenNow openLabel={t("common.openNow")} closedLabel={t("common.closedNow")} />
+              <span className="text-sm">{t("home.closeHours")}</span>
+            </div>
+            <p className="mt-4 max-w-lg text-lg text-ink-700">
+              {site.address.street}, {site.address.locality}, {site.address.city}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <AnchorButton href={wa(t("hero.waMessage"))} target="_blank" rel="noopener noreferrer" data-track-cta="close-whatsapp" className="!text-base">
+              <WhatsAppIcon /> {t("home.ctaWhatsapp")}
+            </AnchorButton>
+            <AnchorButton href={`tel:+${site.phone}`} variant="ink" data-track-cta="close-call" className="!text-base">
+              <Icon name="phone" className="h-5 w-5" /> {t("common.call")} · {site.phoneDisplay}
+            </AnchorButton>
+            <AnchorButton href={mapUrl} target="_blank" rel="noopener noreferrer" variant="outline" data-track-cta="close-directions" className="!text-base">
+              <Icon name="mapPin" className="h-5 w-5" /> {t("common.directions")}
+            </AnchorButton>
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

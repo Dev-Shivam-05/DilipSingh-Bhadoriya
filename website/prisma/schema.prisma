@@ -90,7 +90,7 @@ model VisitSession {
   id         String   @id // client-generated uuid
   device     String? // mobile | tablet | desktop
   os         String?
-  browser    String?
+  browser    String? // "(anonymous)" = page count only, no consent given (see api/track)
   language   String?
   referrer   String?
   utmSource  String?

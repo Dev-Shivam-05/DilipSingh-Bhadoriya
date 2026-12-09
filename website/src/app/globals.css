@@ -217,3 +217,33 @@ html.lenis-on {
 html {
   scroll-behavior: smooth;
 }
+
+/* ── Redesign motion layer, 2026-12 (docs/spec/property-redesign.md row 8) ───────────── */
+/* Hero entrance: once on load, 600ms; stagger with style="--d:120ms". */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+
+/* Linked cards lift 4px in 200ms; photos zoom 1.03 inside their frame; underlines draw. */
+.lift { transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.2s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-seal); }
+.zoom img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.zoom:hover img { transform: scale(1.03); }
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.link-draw:hover { background-size: 100% 1.5px; }
+
+/* Phones: leave room for the 64px contact bar fixed to the bottom of the screen. */
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+  .lift:hover, .zoom:hover img { transform: none; }
+  .link-draw { transition: none; }
+}

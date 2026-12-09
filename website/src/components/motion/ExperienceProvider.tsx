@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { openGate } from "./gate";
 
 declare global {
   interface Window {
-    __lenis?: Lenis;
+    /** Lenis smooth scrolling was removed in the redesign; kept optional for old callers. */
+    __lenis?: { scrollTo: (y: number, o?: { immediate?: boolean }) => void };
   }
 }
 
@@ -16,36 +17,14 @@ export function reducedMotion(): boolean {
 }
 
 /**
- * The experience core: Lenis butter scrolling driven by GSAP's ticker,
- * wired into ScrollTrigger. Mounted once in the locale layout.
- * No-ops entirely under prefers-reduced-motion.
+ * Motion core, mounted once in the locale layout. Native scrolling only (no scroll-jacking).
+ * Opens the reveal gate right away: the preloader curtain that used to open it is gone, and
+ * load-triggered animations must not wait for it.
  */
 export function ExperienceProvider() {
   useEffect(() => {
-    if (reducedMotion()) return;
-
     gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({
-      lerp: 0.105,
-      smoothWheel: true,
-      syncTouch: false, // native touch scrolling stays native — no fighting the thumb
-    });
-    window.__lenis = lenis;
-
-    lenis.on("scroll", ScrollTrigger.update);
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    document.documentElement.classList.add("lenis-on");
-
-    return () => {
-      gsap.ticker.remove(raf);
-      lenis.destroy();
-      delete window.__lenis;
-      document.documentElement.classList.remove("lenis-on");
-    };
+    openGate();
   }, []);
-
   return null;
 }
