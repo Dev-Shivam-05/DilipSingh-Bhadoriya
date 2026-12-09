@@ -153,7 +153,7 @@
     "day_call": "Call me to fix a time",
     "visitCta": "Request visit",
     "noResults": "Nothing in this range right now — tell me what you need below and I will call you.",
-    "count": "properties",
+    "count": "{n, plural, one {# property} other {# properties}}",
     "waPhotos": "Namaste Dilipsingh bhai, please send photos of this property: "
   },
   "lic": {
@@ -182,7 +182,15 @@
     "existingCover": "Existing insurance cover (₹)",
     "recommendedCover": "Recommended life cover",
     "claimsTitle": "At claim time, you are not alone",
-    "claimsText": "When a family loses someone, paperwork is the last thing they can handle. Dilipsingh bhai personally walks with the family through the entire LIC claim — forms, certificates, follow-ups — until the money reaches the nominee's account. This is the promise behind every policy he sells."
+    "claimsText": "When a family loses someone, paperwork is the last thing they can handle. Dilipsingh bhai personally walks with the family through the entire LIC claim — forms, certificates, follow-ups — until the money reaches the nominee's account. This is the promise behind every policy he sells.",
+    "waMessage": "Namaste Dilipsingh bhai, I would like to talk about an LIC policy.",
+    "ctaQuiz": "Find my plan",
+    "quizShow": "Show my plan",
+    "calcsTitle": "Work out premium, maturity and cover",
+    "whyProtect": "Maximum cover at minimum premium — pure family protection.",
+    "whySave": "Savings + life cover together, with bonus additions.",
+    "whyChild": "Payouts timed to education and marriage milestones.",
+    "whyPension": "Lifelong income after retirement, guaranteed additions."
   },
   "documents": {
     "title": "Document Seva Kendra",
@@ -212,7 +220,19 @@
       "in_progress": "In progress",
       "ready": "Ready — collect it",
       "done": "Completed"
-    }
+    },
+    "ctaFindGuide": "Find your document's guide",
+    "howStep1": "Choose the document and tell us your situation in short.",
+    "howStep2": "You get a token number on this screen right away.",
+    "howStep3": "Check the status with that token anytime, further down this page.",
+    "noMatch": "No guide matches this search.",
+    "readers": "{count}+ readers",
+    "readersLabel": "Readers",
+    "shareTitle": "Send this guide to someone who needs it",
+    "shareWhatsapp": "Share on WhatsApp",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "relatedTitle": "More guides like this"
   },
   "corporator": {
     "title": "Corporator's Desk",
@@ -238,7 +258,9 @@
       "resolved": "Resolved"
     },
     "officeHours": "Meet in person",
-    "officeText": "Jai Shaktinagar Society, Near Shivaji Chowk, Ramnagar, Vijalpore, Navsari. Every day 6–8 pm."
+    "officeText": "Jai Shaktinagar Society, Near Shivaji Chowk, Ramnagar, Vijalpore, Navsari. Every day 6–8 pm.",
+    "ctaBoard": "See the public issue board",
+    "boardEmpty": "No public issues on the board yet."
   },
   "about": {
     "title": "The Story of Dilipsingh Bhadoriya",
@@ -284,20 +306,26 @@
         "title": "Available, always",
         "text": "Corporator, agent or neighbour — the door at Shivaji Chowk is open."
       }
-    ]
+    ],
+    "timelineTitle": "From 2000 to today",
+    "photosTitle": "With the people of Navsari"
   },
   "card": {
     "title": "Digital Visiting Card",
     "save": "Save contact",
     "share": "Share this card",
-    "roles": "Real Estate · LIC · Corporator · Document Seva"
+    "roles": "Real Estate · LIC · Corporator · Document Seva",
+    "copied": "Link copied!",
+    "qrAlt": "QR code — scan to open this card",
+    "qrNote": "Scan to save this contact. Ready to print on visiting cards."
   },
   "contact": {
     "title": "Contact",
     "sub": "The fastest way is WhatsApp — you will get a reply the same day.",
     "office": "Office",
     "hours": "Every day, 9 am – 8 pm",
-    "form": "Or leave a message"
+    "form": "Or leave a message",
+    "mapTitle": "Office location map"
   },
   "footer": {
     "rights": "All rights reserved.",

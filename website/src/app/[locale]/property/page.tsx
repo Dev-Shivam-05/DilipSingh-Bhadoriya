@@ -107,7 +107,7 @@ export default async function PropertyPage({
             ))}
           </div>
           <p className="mb-4 text-sm font-semibold text-ink-700/70">
-            {listings.length} {t("property.count")}
+            {t("property.count", { n: listings.length })}
           </p>
           {listings.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-ink-800/20 bg-white p-8 text-center text-ink-700">
