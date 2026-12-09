@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { SealLockup } from "@/components/brand/Seal";
 import { WhatsAppIcon } from "@/components/ui";
 import { routing } from "@/i18n/routing";
-import { site, wa } from "@/lib/site";
+import { wa } from "@/lib/site";
 
 const NAV = [
   { href: "/property", key: "property" },
@@ -63,7 +63,7 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" aria-label={site.name} onClick={() => setOpen(false)} className="shrink-0">
+          <Link href="/" onClick={() => setOpen(false)} className="shrink-0">
             <SealLockup compact />
           </Link>
 

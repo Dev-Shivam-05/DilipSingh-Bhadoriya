@@ -49,7 +49,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* ── HERO: one screen, photo + name + both contact actions visible on a 390px phone ── */}
       <section data-track-section="hero" className="bg-paper">
         <Container className="grid items-center gap-6 pb-10 pt-4 sm:gap-10 sm:pt-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-12">
-          <div className="enter relative lg:order-2" style={{ ["--d" as string]: "60ms" }}>
+          <div className="enter-photo relative lg:order-2">
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-ink-100 sm:aspect-[4/3] lg:aspect-[4/5]">
               <Image
                 src="/images/suit.webp"

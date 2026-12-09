@@ -106,17 +106,18 @@ export default async function PropertyPage({
               </Link>
             ))}
           </div>
-          <p className="mb-4 text-sm font-semibold text-ink-700/70">
+          {/* h2 so the card titles (h3) sit under a heading level, not straight under the h1 */}
+          <h2 className="mb-4 text-sm font-semibold text-ink-700/70">
             {t("property.count", { n: listings.length })}
-          </p>
+          </h2>
           {listings.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-ink-800/20 bg-white p-8 text-center text-ink-700">
               <a href="#requirement" className="underline decoration-gold-500 underline-offset-4">{t("property.noResults")}</a>
             </p>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {listings.map((l) => (
-                <ListingCard key={l.id} listing={l} />
+              {listings.map((l, i) => (
+                <ListingCard key={l.id} listing={l} priority={i === 0} />
               ))}
             </div>
           )}

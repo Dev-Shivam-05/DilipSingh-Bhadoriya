@@ -225,6 +225,10 @@ html {
   to { opacity: 1; transform: none; }
 }
 .enter { animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+/* Hero photos settle from 1.06 inside their frame instead of fading in: they are the
+   LCP element on most pages, and an opacity-0 start delays LCP until the fade runs. */
+@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+.enter-photo img { animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 
 /* Linked cards lift 4px in 200ms; photos zoom 1.03 inside their frame; underlines draw. */
 .lift { transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.2s ease; }
@@ -243,7 +247,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter { animation: none; }
+  .enter, .enter-photo img { animation: none; }
   .lift:hover, .zoom:hover img { transform: none; }
   .link-draw { transition: none; }
 }

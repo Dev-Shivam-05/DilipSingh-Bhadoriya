@@ -12,7 +12,8 @@ const TYPE_ICON: Record<string, IconName> = {
   plot: "map", bungalow: "home", flat: "building", commercial: "store", rental: "key",
 };
 
-export function ListingCard({ listing }: { listing: Listing }) {
+/** `priority` on the first card of a list: on phones its photo is the largest thing on screen (LCP). */
+export function ListingCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const title = locale === "gu" && listing.titleGu ? listing.titleGu : listing.title;
@@ -39,6 +40,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
             src={cover}
             alt={title}
             fill
+            priority={priority}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
             sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 33vw"
           />

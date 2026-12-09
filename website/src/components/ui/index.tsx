@@ -165,7 +165,7 @@ export function PageHero({
             </div>
           )}
         </div>
-        <div className="enter order-1 lg:order-2" style={{ ["--d" as string]: "120ms" }}>
+        <div className="enter-photo order-1 lg:order-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]">
             <Image src={image} alt={imageAlt} fill priority sizes="(max-width:1024px) 100vw, 45vw" className={`object-cover ${imagePosition}`} />
           </div>

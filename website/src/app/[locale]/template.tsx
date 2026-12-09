@@ -3,13 +3,14 @@
 import { useEffect, type ReactNode } from "react";
 
 /**
- * Remounts on every navigation → page-enter transition + scroll reset.
- * Pure CSS animation (see .page-enter) so it costs nothing.
+ * Remounts on every navigation, so each new page starts at the top.
+ * No page-wide fade: it held the hero photo (the LCP element) at opacity 0 for 550ms.
+ * Each hero has its own one-time .enter animation instead.
  */
 export default function Template({ children }: { children: ReactNode }) {
   useEffect(() => {
-    window.__lenis ? window.__lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, []);
 
-  return <div className="page-enter">{children}</div>;
+  return <>{children}</>;
 }
